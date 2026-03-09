@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Colab: Open Smoke Notebook",
+      "label": "Colab: Sync Branch + Print Smoke Config",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -13,7 +13,8 @@
         "scripts/open_colab_notebook.ps1",
         "-Mode",
         "smoke",
-        "-PushTargetBranch"
+        "-PushTargetBranch",
+        "-PrintOnly"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -21,7 +22,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Colab: Open Baseline Notebook",
+      "label": "Colab: Sync Branch + Print Baseline Config",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -32,7 +33,8 @@
         "scripts/open_colab_notebook.ps1",
         "-Mode",
         "baseline",
-        "-PushTargetBranch"
+        "-PushTargetBranch",
+        "-PrintOnly"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -40,7 +42,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Colab: Open Prepare Notebook",
+      "label": "Colab: Sync Branch + Print Prepare Config",
       "type": "shell",
       "command": "powershell",
       "args": [
@@ -51,7 +53,8 @@
         "scripts/open_colab_notebook.ps1",
         "-Mode",
         "prepare-only",
-        "-PushTargetBranch"
+        "-PushTargetBranch",
+        "-PrintOnly"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -71,6 +74,25 @@
         "-Mode",
         "smoke",
         "-PrintOnly"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Colab: Open Hosted Notebook In Browser",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/open_colab_notebook.ps1",
+        "-Mode",
+        "smoke",
+        "-OpenBrowser"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

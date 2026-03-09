@@ -84,24 +84,35 @@ Recommended first run in Colab:
 
 ## VS Code Workflow
 
-VS Code cannot directly host Colab's managed free GPU runtime inside the desktop app, but this repo now includes a practical integration layer so you can launch the Colab workflow from VS Code.
+If you have the `google.colab` VS Code extension installed, use the notebook locally in VS Code and connect it to a hosted Colab kernel. That is the cleanest path.
 
 Open this folder in VS Code and use `Terminal: Run Task`:
 
-- `Colab: Open Smoke Notebook`
-- `Colab: Open Baseline Notebook`
-- `Colab: Open Prepare Notebook`
+- `Colab: Sync Branch + Print Smoke Config`
+- `Colab: Sync Branch + Print Baseline Config`
+- `Colab: Sync Branch + Print Prepare Config`
 - `Colab: Print Notebook Instructions`
+- `Colab: Open Hosted Notebook In Browser`
 
-These tasks:
+Recommended VS Code flow:
+
+1. Open `colab/colab_free_gpu.ipynb` in VS Code.
+2. Click `Select Kernel` > `Colab` > `Auto Connect`.
+3. Optionally run `Colab: Mount Google Drive to Server...`.
+4. Run one of the sync/print tasks above.
+5. Paste the printed `BRANCH` and `RUN_MODE` values into the notebook config cell.
+6. Run the notebook.
+
+The tasks now:
 
 - push the current branch to your GitHub `origin`
-- open the hosted Colab notebook from the `colab-free` branch
 - print the exact `BRANCH` and `RUN_MODE` values to paste into the notebook config cell
+- optionally open the hosted notebook in a browser if you still want that path
 
 Relevant files:
 
 - `.vscode/tasks.json`
+- `.vscode/settings.json`
 - `.vscode/extensions.json`
 - `scripts/open_colab_notebook.ps1`
 
