@@ -60,6 +60,28 @@ uv run train.py --smoke-test
 
 If the above commands all work ok, your setup is working and you can go into autonomous research mode.
 
+## Zero-Cost Cloud GPU
+
+The no-cost path for this repo is Google Colab Free. It is good enough for `prepare.py`, smoke tests, and occasional manual baseline runs, but it is not reliable for unattended overnight loops because free Colab sessions and GPU availability are not guaranteed.
+
+This repo now includes a Colab launcher notebook and bootstrap script:
+
+- `colab/colab_free_gpu.ipynb`
+- `scripts/colab_free_bootstrap.sh`
+
+The notebook is designed to:
+
+- clone your repo branch into the Colab runtime
+- optionally persist dataset cache and logs into Google Drive
+- run `prepare-only`, `smoke`, or `baseline`
+
+Recommended first run in Colab:
+
+1. Open `colab/colab_free_gpu.ipynb`
+2. Keep `RUN_MODE = "smoke"`
+3. Run all cells
+4. If smoke passes, change `RUN_MODE` to `"baseline"` for a full 5-minute run
+
 ## Running the agent
 
 Simply spin up your Claude/Codex or whatever you want in this repo (and disable all permissions), then you can prompt something like:
