@@ -1,7 +1,7 @@
 param(
     [ValidateSet("prepare-only", "smoke", "baseline")]
     [string]$Mode = "smoke",
-    [string]$NotebookBranch = "colab-free",
+    [string]$NotebookBranch = "",
     [string]$TargetBranch = "",
     [string]$NotebookPath = "colab/colab_free_gpu.ipynb",
     [switch]$PushTargetBranch,
@@ -47,6 +47,9 @@ if (-not $TargetBranch) {
 }
 if (-not $TargetBranch) {
     throw "Could not determine the target branch."
+}
+if (-not $NotebookBranch) {
+    $NotebookBranch = $TargetBranch
 }
 
 $originUrl = Get-GitOutput -Args @("remote", "get-url", "origin")
