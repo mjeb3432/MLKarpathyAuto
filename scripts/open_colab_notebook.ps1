@@ -5,7 +5,8 @@ param(
     [string]$TargetBranch = "",
     [string]$NotebookPath = "colab/colab_free_gpu.ipynb",
     [switch]$PushTargetBranch,
-    [switch]$PrintOnly
+    [switch]$PrintOnly,
+    [switch]$OpenBrowser
 )
 
 $ErrorActionPreference = "Stop"
@@ -96,6 +97,6 @@ catch {
 
 Write-Host $message
 
-if (-not $PrintOnly) {
+if ($OpenBrowser -and -not $PrintOnly) {
     Start-Process $colabUrl
 }
