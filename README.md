@@ -82,6 +82,29 @@ Recommended first run in Colab:
 3. Run all cells
 4. If smoke passes, change `RUN_MODE` to `"baseline"` for a full 5-minute run
 
+## VS Code Workflow
+
+VS Code cannot directly host Colab's managed free GPU runtime inside the desktop app, but this repo now includes a practical integration layer so you can launch the Colab workflow from VS Code.
+
+Open this folder in VS Code and use `Terminal: Run Task`:
+
+- `Colab: Open Smoke Notebook`
+- `Colab: Open Baseline Notebook`
+- `Colab: Open Prepare Notebook`
+- `Colab: Print Notebook Instructions`
+
+These tasks:
+
+- push the current branch to your GitHub `origin`
+- open the hosted Colab notebook from the `colab-free` branch
+- print the exact `BRANCH` and `RUN_MODE` values to paste into the notebook config cell
+
+Relevant files:
+
+- `.vscode/tasks.json`
+- `.vscode/extensions.json`
+- `scripts/open_colab_notebook.ps1`
+
 ## Running the agent
 
 Simply spin up your Claude/Codex or whatever you want in this repo (and disable all permissions), then you can prompt something like:
